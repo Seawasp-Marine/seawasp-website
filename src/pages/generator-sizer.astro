@@ -68,6 +68,7 @@ const gens = products
         <summary>How we work this out</summary>
         <ul>
           <li><strong>Running load</strong> adds up everything ticked "On together".</li>
+          <li><strong>Battery chargers</strong> are listed by battery voltage and charge current. Lithium batteries take the charger's full current for most of the charge, so count the charger as running the whole time. The watts shown are the 240 V power drawn at full charge rate (charge voltage × amps ÷ 90% efficiency). Inverter-chargers such as Victron MultiPlus and Quattro can limit their shore and generator draw with an input current setting.</li>
           <li><strong>Start-up surge</strong> is the extra power the biggest motor (usually an air conditioner compressor) draws for a second or two as it starts, while everything else is already running.</li>
           <li>We size the generator so your running load is no more than 80% of its continuous rating. That leaves headroom for hot tropical water and for equipment you add later.</li>
           <li>We also check it can ride through the start-up surge. Synchronous and permanent-magnet alternators like those in Seawasp and Paguro sets can briefly deliver about twice their rated power.</li>
@@ -98,7 +99,13 @@ const CAT=[
  ["fridge","Fridge",200,4],
  ["freezer","Freezer",250,4],
  ["ice","Ice maker",300,3],
- ["charger","Battery charger",1200,1],
+ ["chg12s","Battery charger 12 V 30–40 A",650,1],
+ ["chg12m","Battery charger 12 V 60 A",1000,1],
+ ["chg12l","Battery charger 12 V 100–120 A / inverter-charger",1900,1],
+ ["chg24s","Battery charger 24 V 30–40 A",1300,1],
+ ["chg24m","Battery charger 24 V 60–70 A / inverter-charger",2200,1],
+ ["chg24l","Battery charger 24 V 100–120 A / inverter-charger",3800,1],
+ ["chg48","Battery charger 48 V 70 A / inverter-charger",4500,1],
  ["hws","Hot water system",1500,1],
  ["micro","Microwave",1500,1],
  ["hob","Cooktop (per hotplate)",1800,1],
@@ -116,10 +123,10 @@ const CAT=[
 ];
 // typical setups: id -> [qty, onTogether]
 const PRESETS=[
- {max:12,range:"3 to 6 kW",q:{ac12:[1,1],fridge:[1,1],charger:[1,1],hws:[1,0],micro:[1,1],kettle:[1,0],av:[1,1]}},
- {max:18,range:"6 to 12 kW",q:{ac16:[2,1],fridge:[1,1],freezer:[1,1],charger:[1,1],hws:[1,1],micro:[1,0],hob:[2,1],kettle:[1,0],coffee:[1,0],av:[1,1]}},
- {max:24,range:"12 to 20 kW",q:{ac16:[3,1],fridge:[2,1],freezer:[1,1],ice:[1,1],charger:[2,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],water:[1,1],coffee:[1,0],av:[1,1]}},
- {max:30,range:"20 to 36 kW",q:{ac24:[3,1],ac16:[2,1],fridge:[2,1],freezer:[2,1],ice:[1,1],charger:[1,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],dryer:[1,0],dish:[1,0],water:[1,1],dive:[1,0],gyro:[1,1],coffee:[1,0],av:[2,1]}}
+ {max:12,range:"3 to 6 kW",q:{ac12:[1,1],fridge:[1,1],chg12m:[1,1],hws:[1,0],micro:[1,1],kettle:[1,0],av:[1,1]}},
+ {max:18,range:"6 to 12 kW",q:{ac16:[2,1],fridge:[1,1],freezer:[1,1],chg24s:[1,1],hws:[1,1],micro:[1,0],hob:[2,1],kettle:[1,0],coffee:[1,0],av:[1,1]}},
+ {max:24,range:"12 to 20 kW",q:{ac16:[3,1],fridge:[2,1],freezer:[1,1],ice:[1,1],chg24m:[1,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],water:[1,1],coffee:[1,0],av:[1,1]}},
+ {max:30,range:"20 to 36 kW",q:{ac24:[3,1],ac16:[2,1],fridge:[2,1],freezer:[2,1],ice:[1,1],chg24l:[1,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],dryer:[1,0],dish:[1,0],water:[1,1],dive:[1,0],gyro:[1,1],coffee:[1,0],av:[2,1]}}
 ];
 
 let loads=CAT.map(c=>({id:c[0],name:c[1],w:c[2],f:c[3],qty:0,on:true}));
