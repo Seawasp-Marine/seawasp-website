@@ -39,7 +39,7 @@ npm run build    # static site in dist/
 
 - Build command `npm run build`, output folder `dist`.
 - The enquiry form posts to `functions/api/enquiry.ts`, which emails via Resend. Set these environment
-  variables in Cloudflare Pages: `RESEND_API_KEY`, `ENQUIRY_TO` (e.g. sales@seawasp.com.au), optionally `ENQUIRY_FROM`, and `SERVICE_TO` if service bookings (from /book-a-service/) should go to a different address.
+  variables in Cloudflare Pages: `RESEND_API_KEY`, `ENQUIRY_TO=sales@seawasp.com.au` (all form emails go here), optionally `ENQUIRY_FROM`, and `SERVICE_TO` if service bookings (from /book-a-service/) should go to a different address.
 - `public/_redirects` sends old WordPress addresses to the new pages.
 - Keep the Microsoft 365 email DNS records (MX, SPF, TXT) when moving DNS.
 
