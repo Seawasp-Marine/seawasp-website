@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { brands, products } from '../lib/catalog';
+import specials from '../data/specials.json';
+import testimonials from '../data/testimonials.json';
+const featured = products.filter((p) => p.featured).slice(0, 4);
+import { hasPhoto } from '../lib/catalog';
+const workshop = hasPhoto('/images/site/workshop.jpg');
+const groups = [
+  { title: 'Propulsion', text: 'Marine diesel engines and outboards.', ids: ['fpt', 'nanni', 'honda-marine'] },
+  { title: 'Power generation', text: 'Marine and portable generators.', ids: ['seawasp', 'paguro', 'honda-power'] },
+];
+---
+<Base title="Home" description="Seawasp Australia builds Seawasp marine generators and distributes Paguro, FPT, Nanni and Honda Marine from Rivergate Marina in Brisbane. Sales, service and parts.">
+  <section class="hero"><div class="in">
+    <div>
+      <div class="eyebrow">Marine generators · engines · service</div>
+      <h1>Power for the <em>whole</em> boat</h1>
+      <p class="lead">A family-owned business with a strong reputation for looking after our customers. We build Seawasp marine generators, distribute leading engine and generator brands, and keep government, commercial and pleasure vessels running across Australia and the South Pacific.</p>
+      <div class="ctas"><a class="btn red" href="/generator-sizer/">Size my generator</a><a class="btn ghost" href="/book-a-service/">Book a service</a></div>
+      <div class="chart-note">27°27′S 153°06′E · Rivergate Marina, Brisbane River</div>
+    </div>
+    <div class="facts" aria-label="About Seawasp">
+      <div><b>40+</b><span>years of Seawasp generators built in Australia</span></div>
+      <div><b>{brands.length}</b><span>engine and generator brands under one roof</span></div>
+      <div><b>Central location</b><span>Within the Rivergate Marina complex with access to all marine trades</span></div>
+      <div><b>2</b><span>mobile service vehicles, local and interstate</span></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <div class="head"><div><div class="eyebrow">Our brands</div><h2>One stop for marine power</h2></div><a class="btn line" href="/products/">Browse all products</a></div>
+    <div class="groups">
+      {groups.map((g) => <div class="group">
+        <h3>{g.title}</h3><p class="muted">{g.text}</p>
+        <div class="brands">
+          {g.ids.map((id) => brands.find((b) => b.id === id)).filter(Boolean).map((b) => <a class="brand" href={`/brands/${b!.id}/`}><b>{b!.name}</b><span>{b!.tagline}</span></a>)}
+        </div>
+      </div>)}
+    </div>
+  </div></section>
+
+  <section class="band alt"><div class="in">
+    <div class="head"><div><div class="eyebrow">Generator sizer</div><h2>Which generator suits your boat?</h2>
+      <p>Pick your boat length and the 240 V equipment on board. We'll recommend sets from our range and compare a quiet 1500 RPM set with a lighter 3000 RPM or variable-speed one.</p></div>
+      <a class="btn red" href="/generator-sizer/">Start sizing</a></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <div class="head"><div><div class="eyebrow">Popular models</div><h2>Quiet, compact, built for the tropics</h2></div></div>
+    <div class="cards">{featured.map((p) => <ProductCard p={p} />)}</div>
+  </div></section>
+
+  <section class="band alt"><div class="in">
+    <div class="head"><div><div class="eyebrow">Specials &amp; used stock</div><h2>In the workshop now</h2><p>New and second-hand items you can buy today. Prices include GST.</p></div><a class="btn line" href="/specials/">See all specials</a></div>
+    <div class="specials">
+      {specials.map((s) => <div class="special"><span class="tag">{s.condition}</span><h3>{s.title}</h3><ul>{s.points.map((pt) => <li>{pt}</li>)}</ul><div class="price">${s.priceAud.toLocaleString('en-AU')}</div></div>)}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in split">
+    <div><div class="eyebrow">Service &amp; parts</div><h2>Our workshop opens onto the hardstand</h2>
+      <p class="muted" style="margin-top:14px">Refits, repowers and servicing at Rivergate Marina &amp; Shipyard, with 75 and 300-tonne travel lifts on site. Our mobile vans come to you locally and interstate.</p>
+      <ul class="ticks"><li>Factory-trained on FPT / IVECO, Paguro and Seawasp</li><li>Certified Honda Marine dealer with genuine parts</li><li>Parts for every brand we carry, shipped Australia-wide</li></ul>
+      <div class="ctas"><a class="btn red" href="/book-a-service/">Book a service</a><a class="btn line" href="/service/#parts">Order parts</a></div>
+    </div>
+    {workshop ? <div class="photo" style="border-radius:6px"><img src={workshop} alt="The Seawasp workshop at Rivergate Marina" loading="lazy" /></div> : <div class="ph" style="border-radius:6px" aria-hidden="true"><svg viewBox="0 0 200 120"><rect x="10" y="80" width="180" height="6" fill="currentColor" opacity=".35"/><path d="M30 80 L50 40 L150 40 L170 80Z" fill="currentColor" opacity=".25"/><rect x="70" y="20" width="60" height="20" fill="currentColor" opacity=".3"/></svg><em>Workshop photo coming</em></div>}
+  </div></section>
+
+  <section class="band alt"><div class="in">
+    <div class="head"><div><div class="eyebrow">What customers say</div><h2>Trusted by charter and commercial operators</h2></div></div>
+    <div class="quotes">
+      {testimonials.slice(0, 3).map((t) => <blockquote><p>“{t.quote}”</p><footer><b>{t.name}</b>{t.role}</footer></blockquote>)}
+    </div>
+  </div></section>
+</Base>

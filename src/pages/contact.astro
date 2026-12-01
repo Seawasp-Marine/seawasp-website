@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import site from '../data/site.json';
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street}, ${site.suburb} ${site.state} ${site.postcode}`)}`;
+---
+<Base title="Contact us" current="contact" description="Contact Seawasp Australia at Rivergate Marina, Murarrie, Brisbane. Call (07) 3907 0708 or send an enquiry for quotes, service and parts.">
+  <section class="pagehead"><div class="in"><div class="eyebrow">Contact</div><h1>Get in touch</h1><p>Ask for a quote, book a service or order parts. We reply within one business day.</p></div></section>
+  <section class="band"><div class="in split">
+    <div class="prose">
+      <h2>Visit or call</h2>
+      <p><strong>Phone</strong><br /><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
+      <p><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><strong>Address</strong><br />{site.street}<br />{site.suburb} {site.state} {site.postcode}<br /><a href={map} target="_blank" rel="noopener">Open in Google Maps</a></p>
+      <p><strong>Opening hours</strong><br />Monday to Thursday: 7:00 am to 4:00 pm<br />Friday: 7:00 am to 12:30 pm<br />Saturday and Sunday: closed</p>
+    </div>
+    <div id="quote"><EnquiryForm heading="Send an enquiry" /></div>
+  </div></section>
+</Base>

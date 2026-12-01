@@ -1,0 +1,305 @@
+---
+import Base from '../layouts/Base.astro';
+import { products } from '../lib/catalog';
+// Single-phase marine generators feed the sizer. Edit products.json to change the range.
+const gens = products
+  .filter((p) => p.category === 'generator' && p.phase !== '3')
+  .map((p) => ({
+    id: p.id, brand: p.brand === 'seawasp' ? 'Seawasp' : 'Paguro', model: p.brand === 'paguro' ? p.name.replace(/^Paguro /, '') : p.name,
+    kva: p.kva, kw: p.kw, rpm: p.rpm, cyl: p.cylinders ?? null, engine: p.engine ?? null, kg: p.weightKg ?? null,
+    dims: p.dimensions ?? null, est: !!p.toConfirm, db: p.noiseDba ?? null, dbNote: p.noiseNote ?? null, fuel: p.fuelLph ?? null, sheet: p.datasheet ?? null, vs: p.speedType === 'variable',
+  }));
+---
+<Base title="Marine generator sizer" current="sizer" description="Work out what size marine generator your boat needs. Enter your 240 V equipment for boats from 8 to 30 metres and compare Seawasp and Paguro generators.">
+  <section class="pagehead"><div class="in"><div class="eyebrow">Generator sizer</div><h1>What size generator does your boat need?</h1>
+    <p>Tell us the length of your boat and the 240 V equipment you run. We'll work out the power you need and match it to Seawasp and Paguro generators, for boats from 8 to 30 metres.</p></div></section>
+  <section class="band"><div class="in">
+<div class="wrap sizer-app">
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-boat">
+      <h2 id="h-boat">1. Your boat</h2>
+      <div class="row">
+        <label for="len">Length overall</label>
+        <input id="len" type="range" min="8" max="30" step="1" value="14" aria-describedby="len-hint">
+        <span class="len" id="lenOut">14 m</span>
+      </div>
+      <div class="row">
+        <button id="preset" class="primary">Load typical equipment for this size</button>
+        <span class="hint" id="len-hint">Typical range: <strong id="typRange"></strong></span>
+      </div>
+
+      <h2>2. Your 240 V equipment</h2>
+      <p class="hint" style="margin:0">Set how many of each you have, then untick anything you wouldn't normally run at the same time as everything else.</p>
+      <div class="tablebox">
+        <table class="loads">
+          <thead><tr><th>Equipment</th><th>How many</th><th class="num">Watts each</th><th>On together</th></tr></thead>
+          <tbody id="loadRows"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="softStart"> Air conditioners have soft-start kits</label>
+      </div>
+      <div>
+        <div class="hint" style="margin-bottom:6px">Add something not on the list</div>
+        <form class="custom" id="customForm">
+          <label class="sr" for="cName">Name</label><input id="cName" type="text" placeholder="e.g. Hydraulic pump" required>
+          <label class="sr" for="cW">Watts</label><input id="cW" type="number" min="10" max="20000" step="10" placeholder="Watts" required>
+          <label class="check"><input type="checkbox" id="cMotor"> Has a motor</label>
+          <button type="submit">Add</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel sticky" aria-labelledby="h-res" aria-live="polite">
+      <h2 id="h-res">3. Your result</h2>
+      <div class="figures">
+        <div class="fig"><div class="k">Running load</div><div class="v" id="fRun">0</div></div>
+        <div class="fig"><div class="k">Start-up surge</div><div class="v" id="fSurge">0</div></div>
+        <div class="fig need"><div class="k">Generator needed</div><div class="v" id="fNeed">0</div></div>
+      </div>
+      <div class="hint" id="driver"></div>
+      <div id="warn"></div>
+      <div class="picks" id="picks"></div>
+      <div id="cmpWrap"></div>
+      <button class="primary" id="enquire">Ask Seawasp for a quote on these options</button>
+      <div class="hint" id="enqMsg" hidden>In the live site this sends your boat details and load list to the Seawasp team.</div>
+      <details>
+        <summary>How we work this out</summary>
+        <ul>
+          <li><strong>Running load</strong> adds up everything ticked "On together".</li>
+          <li><strong>Battery chargers</strong> are listed by battery voltage and charge current. Lithium batteries take the charger's full current for most of the charge, so count the charger as running the whole time. The watts shown are the 240 V power drawn at full charge rate (charge voltage × amps ÷ 90% efficiency). Inverter-chargers such as Victron MultiPlus and Quattro can limit their shore and generator draw with an input current setting.</li>
+          <li><strong>Start-up surge</strong> is the extra power the biggest motor (usually an air conditioner compressor) draws for a second or two as it starts, while everything else is already running.</li>
+          <li>We size the generator so your running load is no more than 80% of its continuous rating. That leaves headroom for hot tropical water and for equipment you add later.</li>
+          <li>We also check it can ride through the start-up surge. Synchronous and permanent-magnet alternators like those in Seawasp and Paguro sets can briefly deliver about twice their rated power.</li>
+          <li>Diesel generators also don't like running very lightly loaded for long periods, so we flag a set that would usually run under 30% load.</li>
+        </ul>
+        <p>Figures are a guide. Our team will confirm sizing for your installation.</p>
+      </details>
+    </section>
+  </div>
+
+  <p class="hint">Figures are a guide only. Equipment wattages are typical values. Paguro specifications are from Volpi Tecno Energia. Our team will confirm sizing for your installation.</p>
+</div>
+  </div></section>
+  <script type="application/json" id="gens-data" set:html={JSON.stringify(gens)} />
+  <script is:inline>
+
+(function(){
+const GENS=JSON.parse(document.getElementById("gens-data").textContent);
+const nameOf=g=>g.brand==="Seawasp"?g.model:"Paguro "+g.model;
+const speedOf=g=>g.vs?"Variable 2000–3000 RPM":g.rpm+" RPM";
+
+// id, name, watts, start multiplier (1 = no motor)
+const CAT=[
+ ["ac7","Air conditioner 7,000 BTU",700,4],
+ ["ac12","Air conditioner 12,000 BTU",1100,4],
+ ["ac16","Air conditioner 16,000 BTU",1500,4],
+ ["ac24","Air conditioner 24,000 BTU",2300,4],
+ ["fridge","Fridge",200,4],
+ ["freezer","Freezer",250,4],
+ ["ice","Ice maker",300,3],
+ ["chg12s","Battery charger 12 V 30–40 A",650,1],
+ ["chg12m","Battery charger 12 V 60 A",1000,1],
+ ["chg12l","Battery charger 12 V 100–120 A / inverter-charger",1900,1],
+ ["chg24s","Battery charger 24 V 30–40 A",1300,1],
+ ["chg24m","Battery charger 24 V 60–70 A / inverter-charger",2200,1],
+ ["chg24l","Battery charger 24 V 100–120 A / inverter-charger",3800,1],
+ ["chg48","Battery charger 48 V 70 A / inverter-charger",4500,1],
+ ["hws","Hot water system",1500,1],
+ ["micro","Microwave",1500,1],
+ ["hob","Cooktop (per hotplate)",1800,1],
+ ["oven","Oven",2400,1],
+ ["kettle","Kettle",2000,1],
+ ["coffee","Coffee machine",1400,1],
+ ["washer","Washing machine",2000,1],
+ ["dryer","Clothes dryer",2400,1],
+ ["dish","Dishwasher",1800,1],
+ ["water","Watermaker",1500,3],
+ ["dive","Dive compressor",3000,3],
+ ["gyro","Gyro stabiliser (240 V)",2500,2],
+ ["av","Lights, TV and electronics",400,1],
+ ["hair","Hair dryer",1500,1]
+];
+// typical setups: id -> [qty, onTogether]
+const PRESETS=[
+ {max:12,range:"3 to 6 kW",q:{ac12:[1,1],fridge:[1,1],chg12m:[1,1],hws:[1,0],micro:[1,1],kettle:[1,0],av:[1,1]}},
+ {max:18,range:"6 to 12 kW",q:{ac16:[2,1],fridge:[1,1],freezer:[1,1],chg24s:[1,1],hws:[1,1],micro:[1,0],hob:[2,1],kettle:[1,0],coffee:[1,0],av:[1,1]}},
+ {max:24,range:"12 to 20 kW",q:{ac16:[3,1],fridge:[2,1],freezer:[1,1],ice:[1,1],chg24m:[1,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],water:[1,1],coffee:[1,0],av:[1,1]}},
+ {max:30,range:"20 to 36 kW",q:{ac24:[3,1],ac16:[2,1],fridge:[2,1],freezer:[2,1],ice:[1,1],chg24l:[1,1],hws:[1,1],micro:[1,0],hob:[3,1],oven:[1,0],washer:[1,0],dryer:[1,0],dish:[1,0],water:[1,1],dive:[1,0],gyro:[1,1],coffee:[1,0],av:[2,1]}}
+];
+
+let loads=CAT.map(c=>({id:c[0],name:c[1],w:c[2],f:c[3],qty:0,on:true}));
+const $=id=>document.getElementById(id);
+const fmtKW=w=>(w/1000).toFixed(1)+" kW";
+const presetFor=l=>PRESETS.find(p=>l<=p.max);
+
+function applyPreset(){
+  const p=presetFor(+$("len").value);
+  loads.forEach(l=>{if(l.custom)return;const v=p.q[l.id];l.qty=v?v[0]:0;l.on=v?!!v[1]:true});
+  render();
+}
+function renderLen(){const l=+$("len").value;$("lenOut").textContent=l+" m";$("typRange").textContent=presetFor(l).range}
+
+function renderRows(){
+  const tb=$("loadRows");tb.innerHTML="";
+  loads.forEach((l,i)=>{
+    const tr=document.createElement("tr");if(!l.qty||!l.on)tr.className="off";
+    tr.innerHTML=`<td>${esc(l.name)}${l.f>1?'<span class="tag">Motor</span>':''}</td>
+    <td><span class="qty"><button aria-label="Fewer ${esc(l.name)}" data-i="${i}" data-d="-1">−</button><span>${l.qty}</span><button aria-label="More ${esc(l.name)}" data-i="${i}" data-d="1">+</button></span></td>
+    <td class="num">${l.w.toLocaleString()}</td>
+    <td><input type="checkbox" id="on-${l.id}" aria-label="${esc(l.name)} runs at the same time" data-on="${i}" ${l.on?"checked":""}></td>`;
+    tb.appendChild(tr);
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function calc(){
+  const soft=$("softStart").checked;let run=0,surge=0,surgeName="";
+  loads.forEach(l=>{if(!l.qty||!l.on)return;run+=l.w*l.qty;
+    let f=l.f;if(soft&&l.id.startsWith("ac"))f=1.8;
+    const extra=l.w*(f-1);if(extra>surge){surge=extra;surgeName=l.name}});
+  const byRun=run/0.8, bySurge=(run+surge)/2;
+  return {run,surge,surgeName,need:Math.max(byRun,bySurge),surgeDrives:bySurge>byRun};
+}
+
+function render(){
+  renderRows();
+  const r=calc();
+  $("fRun").textContent=fmtKW(r.run);$("fSurge").textContent="+"+fmtKW(r.surge);$("fNeed").textContent=fmtKW(r.need);
+  $("driver").textContent=r.run===0?"Add some equipment to see a recommendation.":
+    r.surgeDrives?`Sized by the start-up surge from the ${r.surgeName.toLowerCase()}. A soft-start kit could let you choose a smaller set.`
+    :`Sized so your running load stays at or under 80% of the generator's rating.`;
+  const fits=GENS.filter(g=>g.kw*1000>=r.need).sort((a,b)=>a.kw-b.kw||(a.kg??999)-(b.kg??999));
+  const slow=fits.find(g=>g.rpm===1500), fast=fits.find(g=>g.rpm===3000&&!g.vs), vari=fits.find(g=>g.vs);
+  let picks=[];
+  if(r.run>0){
+    if(slow)picks.push({g:slow,why:"Quietest and most economical"});
+    if(fast)picks.push({g:fast,why:"Lightest and most compact"});
+    if(vari)picks.push({g:vari,why:"Variable speed, quiet at low load"});
+    if(picks.length===1){const a=picks[0].g;const nxt=fits.find(g=>g!==a&&g.kw>a.kw&&g.rpm===a.rpm&&g.vs===a.vs);if(nxt)picks.push({g:nxt,why:"Next size up, room to grow"})}
+  }
+  $("warn").innerHTML=r.run>0&&!fits.length?`<div class="note">Your load is above our largest standard set (36 kW). Talk to us about a larger or twin-generator installation.</div>`:"";
+  if(r.run>0&&picks.some(p=>r.run/(p.g.kw*1000)<0.3))$("warn").innerHTML+=`<div class="note">At your usual load some of these sets would run below 30% of their rating. Diesel generators last longer with a reasonable load, so ask us whether a smaller set or a battery and inverter system suits you better.</div>`;
+  $("picks").innerHTML=picks.map(p=>{const pct=Math.round(r.run/(p.g.kw*1000)*100);
+    return `<div class="pick"><div class="badge">${p.why}</div><div class="model"><a href="/products/${p.g.id}/" style="text-decoration:none">${esc(nameOf(p.g))}</a></div>
+    <div class="brand">${p.g.brand} · ${p.g.kw} kW continuous${p.g.est?" (est.)":""} · ${speedOf(p.g)}</div>
+    <div class="meter ${pct>80?"hi":""}" role="img" aria-label="Runs at ${pct}% of rating"><i style="width:${Math.min(pct,100)}%"></i></div>
+    <div class="hint">Your running load uses ${pct}% of its rating</div></div>`}).join("");
+  $("cmpWrap").innerHTML=picks.length>=2?compare(picks.map(p=>p.g),r):"";
+}
+
+function compare(gs,r){
+  const tbc='<span class="tbc">To be confirmed</span>';
+  const minKg=Math.min(...gs.filter(g=>g.kg).map(g=>g.kg));
+  const dbNum=g=>g.db?parseFloat(g.db):null;const dbs=gs.map(dbNum).filter(x=>x!=null);const minDb=Math.min(...dbs);
+  const lh=(r.run/1000*0.35).toFixed(1);
+  const rows=[
+    ["Continuous output",g=>g.kw+" kW"+(g.est?" (est.)":"")],
+    ["Rating",g=>g.kva+" kVA"],
+    ["Engine speed",g=>speedOf(g)],
+    ["Engine",g=>g.engine?(g.engine+(g.cyl?`, ${g.cyl} cyl`:"")):tbc],
+    ["Weight",g=>g.kg?g.kg+" kg":tbc,g=>g.kg&&g.kg===minKg&&gs.filter(x=>x.kg).length>1],
+    ["Size (L × W × H mm)",g=>g.dims??tbc],
+    ["Noise (maker's figure)",g=>g.db?g.db+" dB(A)"+(g.dbNote?` <small>(${g.dbNote})</small>`:""):tbc,g=>dbNum(g)!=null&&dbNum(g)===minDb&&dbs.length>1],
+    ["Fuel use",g=>g.brand==="Paguro"?`About ${lh} L/hr at your load`:g.fuel?`${g.fuel} L/hr at full load`:tbc],
+    ["Low-load running",g=>g.vs?"Slows down at light load, so quieter and thriftier":g.rpm===1500?"Smooth and economical across the range":"Runs at full speed even at light load"],
+    ["Engine life",g=>g.rpm===1500&&!g.vs?"Longest between overhauls":"Shorter service intervals"],
+    ["Data sheet",g=>g.sheet?`<a href="${g.sheet}" target="_blank" rel="noopener">Download PDF</a>`:'<span class="tbc">Placeholder</span>'],
+    ["Price",()=>'<span class="tbc">Ask for a quote</span>']
+  ];
+  const h=gs.map(g=>`<th>${esc(nameOf(g))}</th>`).join("");
+  const body=rows.map(([k,f,best])=>`<tr><td>${k}</td>${gs.map(g=>`<td${best&&best(g)?' class="better"':""}>${f(g)}</td>`).join("")}</tr>`).join("");
+  const mixed=gs.some(g=>g.rpm===1500)&&gs.some(g=>g.rpm===3000);
+  const sum=mixed?`<p class="hint" style="margin:0">A 1500 RPM set usually costs more and is heavier, but it is quieter, uses less fuel at light loads and lasts longer. A 3000 RPM set saves weight, space and money up front, which suits smaller boats and occasional use. Variable-speed sets sit in between: light like a 3000 RPM set, but they slow down when the load is light.</p>`:"";
+  return `<div class="tablebox"><table class="cmp"><thead><tr><th>Compare</th>${h}</tr></thead><tbody>${body}</tbody></table></div>${sum}`;
+}
+
+
+$("loadRows").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const l=loads[+b.dataset.i];l.qty=Math.max(0,Math.min(9,l.qty+ +b.dataset.d));render()});
+$("loadRows").addEventListener("change",e=>{const c=e.target.closest("input[data-on]");if(!c)return;loads[+c.dataset.on].on=c.checked;render()});
+$("len").addEventListener("input",renderLen);
+$("preset").addEventListener("click",applyPreset);
+$("softStart").addEventListener("change",render);
+$("customForm").addEventListener("submit",e=>{e.preventDefault();const n=$("cName").value.trim(),w=+$("cW").value;if(!n||!w)return;
+  loads.push({id:"c"+loads.length,name:n,w,f:$("cMotor").checked?3:1,qty:1,on:true,custom:true});e.target.reset();render()});
+$("enquire").addEventListener("click",()=>{location.href="/contact/#quote"});
+renderLen();applyPreset();
+})();
+
+  </script>
+</Base>
+<style is:global>
+.sizer-app{
+  --bg:#f5f6f7; --panel:#ffffff; --ink:#15202b; --muted:#5b6672; --line:#dde1e5;
+  --red:#c41e26; --red-soft:#fbe9ea; --navy:#1d3a57; --ok:#1f7a4a; --warn:#a15c00; --warn-soft:#fff3df;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;
+}
+.sizer-app *{box-sizing:border-box}
+.sizer-app .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.sizer-app header .eyebrow{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-size:15px}
+.sizer-app h1{font-family:var(--display);font-size:clamp(30px,5vw,44px);line-height:1.05;margin:2px 0 6px;text-wrap:balance}
+.sizer-app h2{font-family:var(--display);font-size:22px;margin:0;letter-spacing:.01em}
+.sizer-app header p{margin:0;color:var(--muted);max-width:68ch}
+.sizer-app .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.sizer-app .grid{grid-template-columns:minmax(0,1fr)}
+}
+.sizer-app .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sizer-app .sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:900px){.sizer-app .sticky{position:static}
+}
+.sizer-app label{font-weight:600}
+.sizer-app .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sizer-app input[type=range]{flex:1;min-width:160px;accent-color:var(--red)}
+.sizer-app .len{font-family:var(--display);font-size:28px;min-width:4.5ch;font-variant-numeric:tabular-nums}
+.sizer-app .hint{color:var(--muted);font-size:14px}
+.sizer-app button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px}
+.sizer-app button:hover{border-color:var(--navy)}
+.sizer-app button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.sizer-app button:focus-visible,.sizer-app input:focus-visible,.sizer-app select:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sizer-app .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.sizer-app table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sizer-app th,.sizer-app td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sizer-app th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--bg)}
+.sizer-app tr:last-child td{border-bottom:none}
+.sizer-app td.num,.sizer-app th.num{text-align:right}
+.sizer-app .loads td:first-child{min-width:170px}
+.sizer-app .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sizer-app .qty button{border:none;border-radius:0;padding:4px 10px;background:transparent}
+.sizer-app .qty span{min-width:2ch;text-align:center;font-weight:600}
+.sizer-app tr.off td{color:var(--muted)}
+.sizer-app .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:var(--red-soft);color:var(--red);margin-left:6px;vertical-align:1px}
+.sizer-app .custom{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;gap:8px;align-items:center}
+@media (max-width:520px){.sizer-app .custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.sizer-app .custom input[type=text],.sizer-app .custom input[type=number]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:100%}
+.sizer-app .check{display:inline-flex;gap:6px;align-items:center;font-weight:500}
+.sizer-app .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sizer-app .fig{border:1px solid var(--line);border-radius:8px;padding:10px}
+.sizer-app .fig .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sizer-app .fig .v{font-family:var(--display);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sizer-app .fig.need{border-color:var(--red);background:var(--red-soft)}
+.sizer-app .fig.need .v{color:var(--red)}
+.sizer-app .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sizer-app .pick{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.sizer-app .pick .badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.sizer-app .pick .model{font-family:var(--display);font-size:26px;line-height:1}
+.sizer-app .pick .brand{color:var(--muted);font-size:14px}
+.sizer-app .meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.sizer-app .meter i{display:block;height:100%;background:var(--ok)}
+.sizer-app .meter.hi i{background:var(--warn)}
+.sizer-app .note{background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:14px}
+.sizer-app .cmp td:first-child{color:var(--muted);font-weight:500;white-space:nowrap}
+.sizer-app .cmp td{min-width:140px}
+.sizer-app .better{color:var(--ok);font-weight:600}
+.sizer-app .tbc{color:var(--muted);font-style:italic}
+.sizer-app details{border-top:1px solid var(--line);padding-top:10px}
+.sizer-app summary{cursor:pointer;font-weight:600}
+.sizer-app details p,.sizer-app details li{color:var(--muted);font-size:14px;max-width:70ch}
+.sizer-app .proto{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+.sizer-app .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.sizer-app *{transition:none!important}
+}
+
+
+</style>

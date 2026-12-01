@@ -1,0 +1,17 @@
+# Old WordPress pages -> new pages (permanent)
+/our-team/                        /about/                    301
+/company-profile/                 /about/                    301
+/services/                        /service/                  301
+/contact-us/                      /contact/                  301
+/second-hand-stock-and-specials/  /specials/                 301
+/seawasp-marine-generators/       /brands/seawasp/           301
+/paguro-marine-generators/        /brands/paguro/            301
+/fpt/                             /brands/fpt/               301
+/daewoo-doosan-marine-engines/    /products/                 301
+/nanni-diesel/                    /brands/nanni/             301
+/honda-outboards/                 /brands/honda-marine/      301
+/honda-power-equipment/           /brands/honda-power/       301
+/sample-page/                     /                          301
+/hello-world/                     /                          301
+/testing/                         /                          301
+/wp-content/uploads/*             /products/                 301

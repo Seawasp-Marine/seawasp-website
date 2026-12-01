@@ -1,0 +1,93 @@
+[
+ {
+  "id": "seawasp",
+  "name": "Seawasp",
+  "tagline": "Our own marine generators, 4.4–36 kW",
+  "category": "Generators",
+  "order": 1,
+  "intro": "Designed and built in Australia for more than 40 years, Seawasp generators are made for local conditions on boats of all sizes. Every set runs at 1500 RPM for smooth, quiet operation and long engine life.",
+  "points": [
+   "5.5–45 kVA standard range, single or three phase",
+   "Kubota-powered 6–17 kVA sets, Mitsubishi-powered 20 kVA and up",
+   "Seawasp remote start module with built-in engine protection",
+   "Load tested to the owner's specification before delivery",
+   "Sound shield available on every model",
+   "Shipped wet with oil and coolant",
+   "Full Australian warranty plus worldwide Kubota and Mitsubishi engine warranty"
+  ],
+  "image": "/images/brands/seawasp.jpg"
+ },
+ {
+  "id": "paguro",
+  "name": "Paguro",
+  "tagline": "Compact, quiet generators, 3–20 kW",
+  "category": "Generators",
+  "order": 2,
+  "intro": "Paguro generators from Volpi Tecno Energia in Italy are the benchmark for quiet, compact marine power. We are the authorised Australian distributor and can supply every model in the range.",
+  "points": [
+   "Continuous ratings, not short-term 'nominal' ratings",
+   "Synchronous or permanent-magnet alternators with high peak current for air conditioners and watermakers",
+   "Water-cooled engine and alternator inside a triple-skin sound capsule",
+   "Remote panel with live load monitor",
+   "Oil change hand pump fitted as standard",
+   "Choice of 1500 RPM, 3000 RPM and variable-speed sets"
+  ],
+  "image": "/images/brands/paguro.jpg"
+ },
+ {
+  "id": "fpt",
+  "name": "FPT",
+  "tagline": "Marine engines for QLD, NSW and the South Pacific",
+  "category": "Engines",
+  "order": 3,
+  "intro": "We are the Queensland, New South Wales and South Pacific distributor for FPT Industrial (formerly IVECO Motors) marine engines. The commercial range covers the F1, NEF and Cursor families, from 66 to 735 kW.",
+  "points": [
+   "High-pressure common rail and pump injection",
+   "Four valves per cylinder",
+   "Electronic management for power and fuel economy",
+   "Lower emissions",
+   "Engine protection, diagnostics and safety programs"
+  ],
+  "brochure": "https://www.fptindustrial.com/-/media/FPT/Brochures/Engines/MARINE/COMMERCIAL/Marine_Commercial_EN_2026.pdf?rev=e026240a977f44ffb5d842d40c76e133",
+  "image": "/images/brands/fpt.jpg"
+ },
+ {
+  "id": "nanni",
+  "name": "Nanni",
+  "tagline": "Diesels and saildrives",
+  "category": "Engines",
+  "order": 5,
+  "intro": "Nanni Diesel engines are fitted by many of Europe's major boat builders and chosen by sailors worldwide for their low-RPM torque and reliability. We are an authorised Nanni dealer.",
+  "points": []
+ },
+ {
+  "id": "honda-marine",
+  "name": "Honda Marine",
+  "tagline": "Outboards from 2.3 to 350 hp",
+  "category": "Outboards",
+  "order": 6,
+  "intro": "Honda has more four-stroke experience than anyone else on the water. We are a certified Honda Marine dealer with factory-trained technicians and genuine parts.",
+  "points": [
+   "7-year domestic warranty",
+   "3-year commercial warranty",
+   "Outstanding fuel economy",
+   "Quiet, clean four-stroke operation"
+  ],
+  "logo": "/brands/honda-marine.png",
+  "image": "/images/brands/honda-marine.jpg"
+ },
+ {
+  "id": "honda-power",
+  "name": "Honda Power Equipment",
+  "tagline": "Inverter generators, 1–7 kW",
+  "category": "Portable generators",
+  "order": 7,
+  "intro": "Quiet, dependable Honda inverter generators for the boat, the work site and home backup. We stock Honda Australia's current range with genuine Honda service and parts.",
+  "points": [
+   "4-year private-use warranty, 1 year commercial",
+   "Inverter power that is safe for electronics",
+   "Serviced in our Rivergate workshop"
+  ],
+  "brochure": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142"
+ }
+]

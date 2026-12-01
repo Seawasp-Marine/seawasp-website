@@ -1,0 +1,26 @@
+---
+import { type Product, displayName, brandById, photoFor } from '../lib/catalog';
+interface Props { p: Product; }
+const { p } = Astro.props;
+const brand = brandById(p.brand);
+const photo = photoFor(p);
+const stats: [string, string][] =
+  p.category === 'generator' ? [[String(p.kw), 'kW'], [p.noiseDba ?? 'TBC', 'dB(A)'], [p.speedType === 'variable' ? 'Var.' : String(p.rpm), 'RPM']]
+  : p.category === 'engine' && p.kw ? [[String(p.kw), 'kW max'], [String(p.hp), 'hp'], [p.displacementL ? `${p.displacementL} L` : '', 'displacement']]
+  : p.category === 'outboard' && p.hp ? [[String(p.hp), 'hp'], ['4-stroke', 'engine'], ['7 yr', 'warranty']]
+  : p.category === 'portable-generator' && p.maxW ? [[p.maxW.toLocaleString('en-AU'), 'W max'], ['Inverter', 'type'], ['4 yr', 'warranty']]
+  : [];
+---
+<article class="card" data-brand={p.brand} data-category={p.category} data-kw={p.kw ?? ''} data-name={displayName(p).toLowerCase()}>
+  {photo ? <div class="photo"><img src={photo} alt={displayName(p)} loading="lazy" /></div> :
+  <div class="ph" aria-hidden="true">
+    <svg viewBox="0 0 200 130"><rect x="20" y="25" width="160" height="85" rx="10" fill="currentColor" opacity=".22"/><rect x="34" y="40" width="70" height="8" rx="3" fill="currentColor" opacity=".35"/><circle cx="150" cy="70" r="16" fill="currentColor" opacity=".3"/></svg>
+    <em>Photo coming</em>
+  </div>}
+  <div class="b">
+    <span class="kicker">{brand.name}{p.family ? ` · ${p.family}` : ''}</span>
+    <h3><a href={`/products/${p.id}/`}>{displayName(p)}</a></h3>
+    {stats.length > 0 && <div class="spec">{stats.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>}
+    <a class="more" href={`/products/${p.id}/`} aria-label={`View ${displayName(p)}`}>View details →</a>
+  </div>
+</article>

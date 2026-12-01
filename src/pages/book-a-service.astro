@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+// Bookings post to functions/api/enquiry.ts, which emails them to SERVICE_TO (or ENQUIRY_TO if that isn't set).
+---
+<Base title="Book a service" current="service" description="Book a marine engine, generator or outboard service with Seawasp Australia at Rivergate Marina, Brisbane.">
+  <section class="pagehead"><div class="in"><div class="eyebrow">Service &amp; parts</div><h1>Book a service</h1>
+    <p>Tell us what needs doing and we'll be in touch within one business day to confirm a time. For anything urgent, call {site.phone}.</p></div></section>
+  <section class="band"><div class="in" style="max-width:720px">
+    <div class="panel">
+      <form class="form booking" method="post" action="/api/enquiry">
+        <input type="hidden" name="kind" value="service" />
+        <label class="hp-field" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label>Name<input name="name" required autocomplete="name" /></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label class="full">Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Engine or generator<input name="model" placeholder="e.g. FPT N67, Seawasp SW9600" /></label>
+        <label>Preferred date<input name="preferred_date" type="date" data-min-today /></label>
+        <label class="full">What needs doing?<textarea name="message" rows="5" required></textarea></label>
+        <div class="full"><button class="btn red" type="submit">Request booking</button></div>
+        <p class="full note" data-status role="status"></p>
+      </form>
+    </div>
+  </div></section>
+</Base>
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  for (const d of document.querySelectorAll<HTMLInputElement>('[data-min-today]')) d.min = today;
+  const form = document.querySelector<HTMLFormElement>('form.booking')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    status.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thanks, your booking request has been sent. We will contact you within one business day to confirm a time.';
+    } catch {
+      status.textContent = 'Sorry, that did not send. Please call us on (07) 3907 0708 or email sales@seawasp.com.au.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

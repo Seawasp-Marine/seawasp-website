@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { brands, productsForBrand, type Brand } from '../../lib/catalog';
+export function getStaticPaths() { return brands.map((b) => ({ params: { id: b.id }, props: { b } })); }
+const { b } = Astro.props as { b: Brand };
+const items = productsForBrand(b.id).sort((x, y) => (x.kw ?? x.hp ?? 0) - (y.kw ?? y.hp ?? 0));
+---
+<Base title={`${b.name} ${b.category}`} current="products" description={`${b.name} ${b.category.toLowerCase()} from Seawasp Australia, Brisbane. ${b.tagline}.`}>
+  <section class="pagehead"><div class="in">
+    <div class="crumbs"><a href="/">Home</a> › <a href="/products/">Products</a> › {b.name}</div>
+    <div class="eyebrow">{b.category}</div><h1>{b.name}</h1><p>{b.intro}</p>
+  </div></section>
+  <section class="band"><div class="in">
+    {(b.points.length > 0 || b.logo || b.brochure) && <div class="split" style="margin-bottom:40px">
+      <div>{b.points.length > 0 && <><h2 style="font-size:28px">Why {b.name}</h2><ul class="ticks">{b.points.map((pt) => <li>{pt}</li>)}</ul></>}</div>
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        {b.logo && <img src={b.logo} alt={`${b.name} logo`} width="320" height="135" style="width:240px" />}
+        {b.brochure && <a class="btn line" href={b.brochure} target="_blank" rel="noopener">Download the {b.name} brochure (PDF)</a>}
+      </div>
+    </div>}
+    <div class="head"><div><h2>{items.length} {b.name} models</h2></div></div>
+    <div class="cards">{items.map((p) => <ProductCard p={p} />)}</div>
+  </div></section>
+</Base>
