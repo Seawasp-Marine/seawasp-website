@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props { title: string; description: string; current?: string; }
+const { title, description, current } = Astro.props;
+const fullTitle = title === 'Home' ? 'Seawasp Australia | Marine Generators, Engines & Service, Brisbane' : `${title} | Seawasp Australia`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/products/', label: 'Products', key: 'products' },
+  { href: '/generator-sizer/', label: 'Generator sizer', key: 'sizer' },
+  { href: '/specials/', label: 'Specials', key: 'specials' },
+  { href: '/service/', label: 'Service & parts', key: 'service' },
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+];
+const business = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, telephone: site.phoneIntl, email: site.email,
+  url: Astro.site?.toString(), image: new URL('/seawasp-logo.png', Astro.site).toString(),
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.suburb, addressRegion: site.state, postalCode: site.postcode, addressCountry: 'AU' },
+  sameAs: [site.facebook],
+  openingHoursSpecification: site.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+};
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/seawasp-logo.png', Astro.site)} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top"><div class="in"><span>Rivergate Marina, Murarrie QLD · {site.hours}</span><a href={`tel:${site.phoneIntl}`}>Call {site.phone}</a></div></div>
+  <header class="site"><div class="in">
+    <a class="logo" href="/" aria-label="Seawasp Australia home"><img src="/seawasp-logo.png" alt="Seawasp Marine Power Solutions" width="220" height="53" /></a>
+    <nav class="mainnav" id="mainnav" aria-label="Main"><ul>
+      {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul></nav>
+    <a class="btn red quote" href="/contact/#quote">Get a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  </div></header>
+  <main id="main"><slot /></main>
+  <footer class="foot"><div class="in">
+    <div class="grid">
+      <div><a class="logo" href="/"><img src="/seawasp-logo-white.png" alt="Seawasp Marine Power Solutions" width="220" height="53" /></a>
+        <p style="margin-top:14px">Family-owned since 2004. Builders of Seawasp marine generators and distributors of Paguro, FPT, Daewoo Doosan, Nanni and Honda Marine.</p></div>
+      <div><h4>Visit</h4><p>{site.street}<br />{site.suburb} {site.state} {site.postcode}</p></div>
+      <div><h4>Contact</h4><ul><li><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={site.facebook}>Facebook</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="/products/">Products</a></li><li><a href="/generator-sizer/">Generator sizer</a></li><li><a href="/specials/">Specials &amp; used stock</a></li><li><a href="/service/">Service &amp; parts</a></li><li><a href="/about/">About us</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© {new Date().getFullYear()} Seawasp Australia</span><span>Marine generators, engines and service, Brisbane</span></div>
+  </div></footer>
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('mainnav');
+    btn?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(!!open));
+    });
+  </script>
+</body>
+</html>

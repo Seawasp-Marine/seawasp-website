@@ -1,0 +1,274 @@
+[
+ {
+  "upload": "2021/07/SW4400-2-large.jpg",
+  "dest": "public/images/products/sw4400.jpg"
+ },
+ {
+  "upload": "2021/07/SW4800-large-1.jpg",
+  "dest": "public/images/products/sw4800.jpg"
+ },
+ {
+  "upload": "2021/07/SW5200-large-1.jpg",
+  "dest": "public/images/products/sw5200.jpg"
+ },
+ {
+  "upload": "2021/07/SW6400-large.jpg",
+  "dest": "public/images/products/sw6400.jpg"
+ },
+ {
+  "upload": "2021/07/SW8800-large.jpg",
+  "dest": "public/images/products/sw8800.jpg"
+ },
+ {
+  "upload": "2021/07/SW9600-large.jpg",
+  "dest": "public/images/products/sw9600.jpg"
+ },
+ {
+  "upload": "2021/07/SW16000-large.jpg",
+  "dest": "public/images/products/sw16000.jpg"
+ },
+ {
+  "upload": "2017/09/L086TI-large.jpg",
+  "dest": "public/images/products/doosan-l086ti-h-m-l.jpg"
+ },
+ {
+  "upload": "2017/09/L126TI-large.jpg",
+  "dest": "public/images/products/doosan-l126ti-h-m.jpg"
+ },
+ {
+  "upload": "2017/09/L136-large.jpg",
+  "dest": "public/images/products/doosan-l136-h.jpg"
+ },
+ {
+  "upload": "2017/09/L136T-large.jpg",
+  "dest": "public/images/products/doosan-l136t-h-l.jpg"
+ },
+ {
+  "upload": "2017/09/L136TI-large.jpg",
+  "dest": "public/images/products/doosan-l136ti-h.jpg"
+ },
+ {
+  "upload": "2017/09/MD196TI-large.jpg",
+  "dest": "public/images/products/doosan-md196ti-h.jpg"
+ },
+ {
+  "upload": "2017/09/V158TI-large.jpg",
+  "dest": "public/images/products/doosan-v158ti-h-m-l.jpg"
+ },
+ {
+  "upload": "2017/09/V180TI-large.jpg",
+  "dest": "public/images/products/doosan-v180ti-h-m-l.jpg"
+ },
+ {
+  "upload": "2017/09/V222TI-large.jpg",
+  "dest": "public/images/products/doosan-v222ti.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-2.10-large.jpg",
+  "dest": "public/images/products/nanni-n2-10.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-2.14-large.jpg",
+  "dest": "public/images/products/nanni-n2-14.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-3.21-large.jpg",
+  "dest": "public/images/products/nanni-n3-21.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-3.30-large.jpg",
+  "dest": "public/images/products/nanni-n3-30.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-4.38-large.jpg",
+  "dest": "public/images/products/nanni-n4-38.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-4.50-large2.jpg",
+  "dest": "public/images/products/nanni-n4-50.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-4.60-large.jpg",
+  "dest": "public/images/products/nanni-n4-60.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-4.85-large.jpg",
+  "dest": "public/images/products/nanni-n4-85.jpg"
+ },
+ {
+  "upload": "2017/09/Nanni-4.115-large.jpg",
+  "dest": "public/images/products/nanni-n4-115.jpg"
+ },
+ {
+  "upload": "2018/02/bf30.jpg",
+  "dest": "public/images/products/honda-bf30.jpg"
+ },
+ {
+  "upload": "2018/02/bf40.jpg",
+  "dest": "public/images/products/honda-bf40.jpg"
+ },
+ {
+  "upload": "2018/02/bf50.jpg",
+  "dest": "public/images/products/honda-bf50.jpg"
+ },
+ {
+  "upload": "2018/02/bf60.jpg",
+  "dest": "public/images/products/honda-bf60.jpg"
+ },
+ {
+  "upload": "2018/02/bf75.jpg",
+  "dest": "public/images/products/honda-bf75.jpg"
+ },
+ {
+  "upload": "2018/02/bf80.jpg",
+  "dest": "public/images/products/honda-bf80.jpg"
+ },
+ {
+  "upload": "2018/02/bf90.jpg",
+  "dest": "public/images/products/honda-bf90.jpg"
+ },
+ {
+  "upload": "2018/02/bf100.jpg",
+  "dest": "public/images/products/honda-bf100.jpg"
+ },
+ {
+  "upload": "2018/02/bf115.jpg",
+  "dest": "public/images/products/honda-bf115.jpg"
+ },
+ {
+  "upload": "2018/02/bf135.jpg",
+  "dest": "public/images/products/honda-bf135.jpg"
+ },
+ {
+  "upload": "2018/02/bf150.jpg",
+  "dest": "public/images/products/honda-bf150.jpg"
+ },
+ {
+  "upload": "2018/02/bf200.jpg",
+  "dest": "public/images/products/honda-bf200.jpg"
+ },
+ {
+  "upload": "2018/02/bf225.jpg",
+  "dest": "public/images/products/honda-bf225.jpg"
+ },
+ {
+  "upload": "2018/02/bf250.jpg",
+  "dest": "public/images/products/honda-bf250.jpg"
+ },
+ {
+  "upload": "2017/10/BF2.3.jpg",
+  "dest": "public/images/products/honda-bf2-3.jpg"
+ },
+ {
+  "upload": "2017/10/BF10.jpg",
+  "dest": "public/images/products/honda-bf10.jpg"
+ },
+ {
+  "upload": "2017/10/BF15.jpg",
+  "dest": "public/images/products/honda-bf15.jpg"
+ },
+ {
+  "upload": "2017/10/BF20.jpg",
+  "dest": "public/images/products/honda-bf20.jpg"
+ },
+ {
+  "upload": "2017/09/Honda_EU10i_Generator-large.jpg",
+  "dest": "public/images/products/honda-power-eu10i.jpg"
+ },
+ {
+  "upload": "2018/02/EU20i-superceded.jpg",
+  "dest": "public/images/products/honda-power-eu20i.jpg"
+ },
+ {
+  "upload": "2018/02/Honda-EU22is.jpg",
+  "dest": "public/images/products/honda-power-eu22is.jpg"
+ },
+ {
+  "upload": "2017/09/Honda_EU30i_Generator-large.jpg",
+  "dest": "public/images/products/honda-power-eu30is.jpg"
+ },
+ {
+  "upload": "2018/02/Honda-EU30is-Handy.jpg",
+  "dest": "public/images/products/honda-power-eu30iu-handy.jpg"
+ },
+ {
+  "upload": "2018/02/honda-eu70is.jpg",
+  "dest": "public/images/products/honda-power-eu70is.jpg"
+ },
+ {
+  "upload": "2017/09/Honda_EM30_Generator-large.jpg",
+  "dest": "public/images/products/honda-power-em30.jpg"
+ },
+ {
+  "upload": "2018/02/Honda-EM10000.jpg",
+  "dest": "public/images/products/honda-power-em10000.jpg"
+ },
+ {
+  "upload": "2018/02/Honda-EG3600CX.jpg",
+  "dest": "public/images/products/honda-power-eg3600cx.jpg"
+ },
+ {
+  "upload": "2017/09/Honda_Generator_EG4500CX_large.jpg",
+  "dest": "public/images/products/honda-power-eg4500cx.jpg"
+ },
+ {
+  "upload": "2017/09/Honda_Generator_EG5500CX-1.jpg",
+  "dest": "public/images/products/honda-power-eg5500cx.jpg"
+ },
+ {
+  "upload": "2018/02/Honda-EP2200CX.jpg",
+  "dest": "public/images/products/honda-power-ep2200cx.jpg"
+ },
+ {
+  "upload": "2021/06/SW4400-2-large.jpg",
+  "dest": "public/images/brands/seawasp.jpg"
+ },
+ {
+  "upload": "2021/06/Paguro_Products.jpg",
+  "dest": "public/images/brands/paguro.jpg"
+ },
+ {
+  "upload": "2021/06/FPT-570.jpg",
+  "dest": "public/images/brands/fpt.jpg"
+ },
+ {
+  "upload": "2021/06/bf135.jpg",
+  "dest": "public/images/brands/honda-marine.jpg"
+ },
+ {
+  "upload": "2021/06/V222TI-large-1.jpg",
+  "dest": "public/images/brands/doosan.jpg"
+ },
+ {
+  "upload": "2021/06/IMG_4390-sized-min.jpg",
+  "dest": "public/images/site/workshop.jpg"
+ },
+ {
+  "upload": "2021/06/company-profile-min.jpg",
+  "dest": "public/images/site/company.jpg"
+ },
+ {
+  "upload": "2021/06/Rivergate-min.jpg",
+  "dest": "public/images/site/rivergate.jpg"
+ },
+ {
+  "upload": "2021/06/home-page-our-team-block-min.jpg",
+  "dest": "public/images/site/home-team.jpg"
+ },
+ {
+  "upload": "2021/06/Stewart-Butler-min.jpg",
+  "dest": "public/images/team/stewart.jpg"
+ },
+ {
+  "upload": "2021/06/Drewe-McCoan-min.jpg",
+  "dest": "public/images/team/drewe.jpg"
+ },
+ {
+  "upload": "2021/06/Jodie-Butler-min.jpg",
+  "dest": "public/images/team/jodie.jpg"
+ },
+ {
+  "upload": "2021/06/Daniel-Healion-min.jpg",
+  "dest": "public/images/team/daniel.jpg"
+ }
+]

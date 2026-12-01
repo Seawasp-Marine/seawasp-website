@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { products, brandById, displayName, speedLabel, summary, categoryLabel, type Product , photoFor } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const brand = brandById(p.brand);
+const name = displayName(p);
+const TBC = 'To be confirmed';
+const rows: [string, string | undefined][] = p.category === 'generator' ? [
+  ['Continuous output', `${p.kw} kW / ${p.kva} kVA${p.toConfirm ? ' (to be confirmed)' : ''}`],
+  ['Voltage', p.voltage],
+  ['Phase', p.phase === '3' ? 'Three phase' : p.phase === '1' ? 'Single phase' : p.phase],
+  ['Engine speed', speedLabel(p)],
+  ['Engine', p.engine ? `${p.engine}${p.cylinders ? `, ${p.cylinders} cylinders` : ''}` : TBC],
+  ['Alternator', p.alternator],
+  ['Fuel use', p.brand === 'paguro' ? '0.35 L per kWh' : TBC],
+  ['Noise', p.noiseDba ? `${p.noiseDba} dB(A)` : TBC],
+  ['Weight', p.weightKg ? `${p.weightKg} kg` : TBC],
+  ['Size (L × W × H)', p.dimensions ? `${p.dimensions} mm` : TBC],
+] : p.category === 'engine' ? [
+  ['Engine family', p.family],
+  ['Maximum rating', p.kw ? `${p.kw} kW (${p.hp} hp)` : TBC],
+  ['Cylinders', p.arrangement],
+  ['Displacement', p.displacementL ? `${p.displacementL} L` : undefined],
+  ['Aspiration', p.air],
+  ['Fuel system', p.injection],
+] : p.category === 'outboard' ? [
+  ['Range', p.family],
+  ['Power', p.hp ? `${p.hp} hp${p.rpm ? ` at ${p.rpm.toLocaleString('en-AU')} RPM` : ''}` : undefined],
+  ['Engine', p.engine],
+  ['Dry weight', p.weightText],
+  ['Versions', p.versions],
+  ['Honda RRP', p.rrpFromAud ? `From $${p.rrpFromAud.toLocaleString('en-AU')} inc GST*` : undefined],
+  ['Warranty', '7 years domestic, 3 years commercial (when serviced to Honda schedule)'],
+] : [['Type', categoryLabel[p.category]]];
+const shown = rows.filter((r): r is [string, string] => !!r[1]);
+const related = products
+  .filter((x) => x.id !== p.id && x.category === p.category && (p.kw ? Math.abs((x.kw ?? 0) - p.kw) <= p.kw * 0.5 : x.brand === p.brand))
+  .sort((a, b) => Math.abs((a.kw ?? 0) - (p.kw ?? 0)) - Math.abs((b.kw ?? 0) - (p.kw ?? 0)))
+  .slice(0, 3);
+const key: [string, string][] = p.category === 'generator'
+  ? [[String(p.kw), 'kW continuous'], [p.noiseDba ?? '–', 'dB(A)'], [p.weightKg ? String(p.weightKg) : '–', 'kg'], [p.speedType === 'variable' ? 'Var.' : String(p.rpm), 'RPM']]
+  : p.category === 'engine' && p.kw ? [[String(p.kw), 'kW max'], [String(p.hp), 'hp'], [p.displacementL ? String(p.displacementL) : '–', 'litres'], [String(p.cylinders ?? '–'), 'cylinders']]
+  : [];
+const dutyNote: Record<string, string> = { B1: 'High performance', B: 'Light duty', C: 'Medium duty', D: 'Continuous duty' };
+const photo = photoFor(p);
+---
+<Base title={`${name} ${categoryLabel[p.category]}`} current="products" description={`${name} from Seawasp Australia, Brisbane. ${summary(p)}. Specifications, data sheet and quotes.`}>
+  <section class="pagehead"><div class="in">
+    <div class="crumbs"><a href="/">Home</a> › <a href="/products/">Products</a> › <a href={`/brands/${brand.id}/`}>{brand.name}</a> › {name}</div>
+    <div class="eyebrow">{brand.name}{p.family ? ` · ${p.family}` : ''}</div>
+    <h1>{name}</h1>
+    <p>{summary(p)}</p>
+  </div></section>
+  <div class="in"><div class="pp">
+    <div>
+      {photo ? <div class="photo"><img src={photo} alt={displayName(p)} /></div> : <div class="ph" aria-hidden="true"><svg viewBox="0 0 200 130"><rect x="20" y="25" width="160" height="85" rx="10" fill="currentColor" opacity=".22"/><rect x="34" y="40" width="70" height="8" rx="3" fill="currentColor" opacity=".35"/><circle cx="150" cy="70" r="16" fill="currentColor" opacity=".3"/></svg><em>Photo coming</em></div>}
+      <h2 style="font-size:26px;margin-top:28px">Specifications</h2>
+      <div class="tablebox" style="margin-top:12px"><table><tbody>
+        {shown.map(([k, v]) => <tr><th scope="row">{k}</th><td class={v === TBC ? 'tbc' : undefined}>{v}</td></tr>)}
+      </tbody></table></div>
+      {p.ratings && <>
+        <h3 style="margin-top:24px">Power ratings</h3>
+        <div class="tablebox" style="margin-top:12px"><table>
+          <thead><tr><th>Duty rating</th><th>kW</th><th>hp</th><th>at RPM</th></tr></thead>
+          <tbody>{p.ratings.map((r) => <tr><td>{r.duty} · {dutyNote[r.duty] ?? ''}</td><td>{r.kw}</td><td>{Math.round(r.kw * 1.341)}</td><td>{r.rpm}</td></tr>)}</tbody>
+        </table></div>
+      </>}
+      {p.rrpFromAud && <p class="note" style="margin-top:10px">*Honda's recommended retail price, including propeller and pre-delivery. Rigging and accessories extra. Ask us for a fitted price.</p>}
+    </div>
+    <div>
+      {key.length > 0 && <div class="keyspecs" style="margin-top:0">{key.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>}
+      <div class="ctas" style="margin-top:0">
+        <a class="btn red" href="#enquire">Enquire about this model</a>
+        {p.datasheet
+          ? <a class="btn line" href={p.datasheet} target="_blank" rel="noopener">Download {p.brand === 'paguro' ? 'data sheet' : 'brochure'} (PDF)</a>
+          : <span class="note">Data sheet available on request.</span>}
+      </div>
+      {p.category === 'generator' && <p class="note" style="margin-top:12px">Not sure it's the right size? <a href="/generator-sizer/">Try the generator sizer</a>.</p>}
+      <div id="enquire" style="margin-top:28px"><EnquiryForm subject={name} heading={`Ask about the ${name}`} message={`I'd like a price on the ${name}.`} /></div>
+    </div>
+  </div>
+  {related.length > 0 && <section style="padding-bottom:56px">
+    <div class="head"><div><div class="eyebrow">Compare</div><h2>Similar models</h2></div></div>
+    <div class="cards">{related.map((r) => <ProductCard p={r} />)}</div>
+  </section>}
+  </div>
+</Base>

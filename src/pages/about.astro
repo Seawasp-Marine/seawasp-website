@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import team from '../data/team.json';
+import testimonials from '../data/testimonials.json';
+import { hasPhoto } from '../lib/catalog';
+const rivergate = hasPhoto('/images/site/rivergate.jpg');
+---
+<Base title="About us" current="about" description="Seawasp Australia is a family-owned marine power business at Rivergate Marina, Brisbane, building Seawasp generators and distributing Paguro, FPT, Doosan, Nanni and Honda Marine.">
+  <section class="pagehead"><div class="in"><div class="eyebrow">About us</div><h1>Family-owned marine power specialists</h1>
+    <p>Seawasp marine generators have been built in Australia for more than 40 years. Stewart and Jodie Butler took over the business in 2004 and have grown it into a one-stop shop for marine propulsion and power, while keeping family values at its core.</p></div></section>
+  <section class="band"><div class="in split">
+    <div class="prose"><h2>Our brands</h2>
+      <p>We are the sole manufacturer of Seawasp Marine &amp; Industrial Generators and the authorised Australian distributor of Paguro marine diesel generators. We are the Queensland, New South Wales and South Pacific distributor for FPT marine engines, a certified Honda Marine &amp; Power Equipment dealer, Queensland distributor for Daewoo Doosan and Lombardini marine engines, a Nanni dealer and Polyflex master distributor.</p></div>
+    <div class="prose"><h2>Our location</h2>
+      <p>We are centrally located on the Brisbane River at Rivergate Marina &amp; Shipyard in Murarrie. The marina has 105 berths and deep-water access for vessels up to 80 m, and our workshop opens directly onto the 12,000 m² hardstand.</p>
+      {rivergate && <img class="wide" src={rivergate} alt="Rivergate Marina & Shipyard" loading="lazy" />}</div>
+  </div></section>
+  <section class="band alt"><div class="in">
+    <div class="head"><div><div class="eyebrow">Our team</div><h2>Over 80 years' combined experience</h2></div></div>
+    <div class="team">{team.map((t) => <div class="person">{hasPhoto(t.photo) && <img class="headshot" src={t.photo} alt={t.name} loading="lazy" width="400" height="300" />}<h3>{t.name}</h3><span class="role">{t.role}</span><p class="muted">{t.bio}</p></div>)}</div>
+  </div></section>
+  <section class="band"><div class="in">
+    <div class="head"><div><div class="eyebrow">Testimonials</div><h2>What our customers say</h2></div></div>
+    <div class="quotes">{testimonials.map((t) => <blockquote><p>“{t.quote}”</p><footer><b>{t.name}</b>{t.role}</footer></blockquote>)}</div>
+  </div></section>
+</Base>

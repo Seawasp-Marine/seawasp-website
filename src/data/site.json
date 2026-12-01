@@ -1,0 +1,32 @@
+{
+ "name": "Seawasp Australia",
+ "tagline": "Marine power solutions",
+ "phone": "(07) 3907 0708",
+ "phoneIntl": "+61739070708",
+ "email": "sales@seawasp.com.au",
+ "street": "Unit 13/17 Rivergate Place",
+ "suburb": "Murarrie",
+ "state": "QLD",
+ "postcode": "4172",
+ "hours": "Mon–Thu 7:00 am–4:00 pm · Fri 7:00 am–12:30 pm · Closed weekends",
+ "facebook": "https://www.facebook.com/SeaWaspAustralia/",
+ "openingHours": [
+  {
+   "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "opens": "07:00",
+   "closes": "16:00"
+  },
+  {
+   "days": [
+    "Friday"
+   ],
+   "opens": "07:00",
+   "closes": "12:30"
+  }
+ ]
+}

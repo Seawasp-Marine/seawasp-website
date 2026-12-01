@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seawasp.com.au/sitemap.xml

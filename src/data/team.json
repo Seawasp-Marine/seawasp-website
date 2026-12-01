@@ -1,0 +1,7 @@
+[
+ {"id": "stewart", "name": "Stewart Butler", "role": "Managing Director", "bio": "A qualified diesel mechanic and former Australian manager of Lees Industries, Stewart has over 30 years in the marine industry and takes a hands-on approach from start to finish.", "photo": "/images/team/stewart.jpg"},
+ {"id": "drewe", "name": "Drewe McCoan", "role": "Service Manager", "bio": "Drewe is our go-to person for parts and service, with over 20 years' experience. He specialises in FPT / IVECO engines and Paguro and Seawasp generators.", "photo": "/images/team/drewe.jpg"},
+ {"id": "jodie", "name": "Jodie Butler", "role": "Accounts & Administration", "bio": "Our longest-serving team member, Jodie looks after administration and accounts and is the welcoming voice at our Rivergate office.", "photo": "/images/team/jodie.jpg"},
+ {"id": "adam", "name": "Adam", "role": "Spare Parts", "bio": "Adam has over 25 years in spare parts and knows every brand we carry, particularly the FPT range."},
+ {"id": "daniel", "name": "Daniel Healion", "role": "Service Technician & Honda Specialist", "bio": "Dan completed his apprenticeship with Seawasp and has advanced Honda Australia training in Honda Marine and Power Equipment.", "photo": "/images/team/daniel.jpg"}
+]

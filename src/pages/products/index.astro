@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { brands, products, categoryLabel } from '../../lib/catalog';
+const cats = [...new Set(products.map((p) => p.category))];
+---
+<Base title="Products" current="products" description="Browse Seawasp and Paguro marine generators, FPT, Daewoo Doosan and Nanni marine engines, Honda outboards and Honda portable generators.">
+  <section class="pagehead"><div class="in">
+    <div class="eyebrow">Products</div><h1>Our full range</h1>
+    <p>{products.length} generators, engines and outboards from {brands.length} brands. Search by name or filter by brand, type and power.</p>
+  </div></section>
+  <section class="band"><div class="in">
+    <form class="filters" id="filters" role="search" onsubmit="return false">
+      <label class="grow">Search<input id="q" type="search" placeholder="e.g. 6500, N67, BF90" /></label>
+      <label>Brand<select id="brand"><option value="">All brands</option>{brands.map((b) => <option value={b.id}>{b.name}</option>)}</select></label>
+      <label>Type<select id="cat"><option value="">All types</option>{cats.map((c) => <option value={c}>{categoryLabel[c]}</option>)}</select></label>
+      <label>Minimum kW<input id="minkw" type="number" min="0" step="0.5" inputmode="decimal" style="width:110px" /></label>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="cards" id="grid">{products.map((p) => <ProductCard p={p} />)}</div>
+  </div></section>
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    const brand = document.getElementById('brand') as HTMLSelectElement;
+    const cat = document.getElementById('cat') as HTMLSelectElement;
+    const minkw = document.getElementById('minkw') as HTMLInputElement;
+    const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+    const count = document.getElementById('count')!;
+    const params = new URLSearchParams(location.search);
+    if (params.get('brand')) brand.value = params.get('brand')!;
+    if (params.get('type')) cat.value = params.get('type')!;
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      const min = parseFloat(minkw.value) || 0;
+      let shown = 0;
+      for (const c of cards) {
+        const kw = parseFloat(c.dataset.kw || '0');
+        const ok = (!term || (c.dataset.name || '').includes(term)) && (!brand.value || c.dataset.brand === brand.value)
+          && (!cat.value || c.dataset.category === cat.value) && (!min || kw >= min);
+        c.hidden = !ok; if (ok) shown++;
+      }
+      count.textContent = `Showing ${shown} of ${cards.length} products`;
+    }
+    [q, brand, cat, minkw].forEach((el) => el.addEventListener('input', apply));
+    apply();
+  </script>
+</Base>

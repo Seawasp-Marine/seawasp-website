@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import specials from '../data/specials.json';
+---
+<Base title="Specials & used stock" current="specials" description="New clearance items and quality used marine engines, drives and generators from Seawasp Australia, Brisbane. Prices include GST.">
+  <section class="pagehead"><div class="in"><div class="eyebrow">Specials &amp; used stock</div><h1>In the workshop now</h1>
+    <p>Quality used and refurbished equipment, plus specials on new stock. Prices include GST. Call us to inspect or reserve an item.</p></div></section>
+  <section class="band"><div class="in">
+    <div class="specials">
+      {specials.map((s) => <div class="special" id={s.id}><span class="tag">{s.condition}</span><h3>{s.title}</h3><ul>{s.points.map((pt) => <li>{pt}</li>)}</ul><div class="price">${s.priceAud.toLocaleString('en-AU')}</div><a class="more" style="color:var(--red);font-weight:600" href={`#enquire`}>Ask about this item →</a></div>)}
+    </div>
+    <div id="enquire" style="margin-top:40px;max-width:720px"><EnquiryForm heading="Ask about a special" kind="quote" /></div>
+  </div></section>
+</Base>
