@@ -7,7 +7,7 @@ const gens = products
   .map((p) => ({
     id: p.id, brand: p.brand === 'seawasp' ? 'Seawasp' : 'Paguro', model: p.brand === 'paguro' ? p.name.replace(/^Paguro /, '') : p.name,
     kva: p.kva, kw: p.kw, rpm: p.rpm, cyl: p.cylinders ?? null, engine: p.engine ?? null, kg: p.weightKg ?? null,
-    dims: p.dimensions ?? null, est: !!p.toConfirm, db: p.noiseDba ?? null, sheet: p.datasheet ?? null, vs: p.speedType === 'variable',
+    dims: p.dimensions ?? null, est: !!p.toConfirm, db: p.noiseDba ?? null, dbNote: p.noiseNote ?? null, fuel: p.fuelLph ?? null, sheet: p.datasheet ?? null, vs: p.speedType === 'variable',
   }));
 ---
 <Base title="Marine generator sizer" current="sizer" description="Work out what size marine generator your boat needs. Enter your 240 V equipment for boats from 8 to 30 metres and compare Seawasp and Paguro generators.">
@@ -194,8 +194,8 @@ function compare(gs,r){
     ["Engine",g=>g.engine?(g.engine+(g.cyl?`, ${g.cyl} cyl`:"")):tbc],
     ["Weight",g=>g.kg?g.kg+" kg":tbc,g=>g.kg&&g.kg===minKg&&gs.filter(x=>x.kg).length>1],
     ["Size (L × W × H mm)",g=>g.dims??tbc],
-    ["Noise (maker's figure)",g=>g.db?g.db+" dB(A)":tbc,g=>dbNum(g)!=null&&dbNum(g)===minDb&&dbs.length>1],
-    ["Fuel at your load",g=>g.brand==="Paguro"?`About ${lh} L/hr`:tbc],
+    ["Noise (maker's figure)",g=>g.db?g.db+" dB(A)"+(g.dbNote?` <small>(${g.dbNote})</small>`:""):tbc,g=>dbNum(g)!=null&&dbNum(g)===minDb&&dbs.length>1],
+    ["Fuel use",g=>g.brand==="Paguro"?`About ${lh} L/hr at your load`:g.fuel?`${g.fuel} L/hr at full load`:tbc],
     ["Low-load running",g=>g.vs?"Slows down at light load, so quieter and thriftier":g.rpm===1500?"Smooth and economical across the range":"Runs at full speed even at light load"],
     ["Engine life",g=>g.rpm===1500&&!g.vs?"Longest between overhauls":"Shorter service intervals"],
     ["Data sheet",g=>g.sheet?`<a href="${g.sheet}" target="_blank" rel="noopener">Download PDF</a>`:'<span class="tbc">Placeholder</span>'],

@@ -50,6 +50,9 @@ export type Brand = {
   logo?: string;
   brochure?: string;
   image?: string;
+  noiseNote?: string;
+  sizeNote?: string;
+  fuelLph?: number;
 };
 
 export const products = productsData as Product[];

@@ -8,11 +8,17 @@
   "kva": 5.5,
   "rpm": 1500,
   "speedType": "fixed",
-  "phase": "1 or 3",
+  "phase": "1",
   "voltage": "240 / 415 V",
   "engine": "Mitsubishi L3E",
   "cylinders": 3,
-  "image": "/images/products/sw4400.jpg"
+  "image": "/images/products/sw4400.jpg",
+  "dimensions": "950 × 500 × 585",
+  "weightKg": 180,
+  "noiseDba": "69",
+  "noiseNote": "open set, at 5 m",
+  "fuelLph": 1.5,
+  "datasheet": "/brochures/seawasp/sw4400.pdf"
  },
  {
   "id": "sw4800",
@@ -21,13 +27,19 @@
   "category": "generator",
   "kw": 4.8,
   "kva": 6.0,
-  "rpm": 1500,
+  "rpm": 3000,
   "speedType": "fixed",
-  "phase": "1 or 3",
+  "phase": "1",
   "voltage": "240 / 415 V",
-  "engine": "Mitsubishi L3E",
-  "cylinders": 3,
-  "image": "/images/products/sw4800.jpg"
+  "engine": "Kubota Z482",
+  "cylinders": 2,
+  "image": "/images/products/sw4800.jpg",
+  "dimensions": "885 × 530 × 630",
+  "weightKg": 147,
+  "noiseDba": "63",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 1.8,
+  "datasheet": "/brochures/seawasp/sw4800.pdf"
  },
  {
   "id": "sw5200",
@@ -38,11 +50,17 @@
   "kva": 6.5,
   "rpm": 1500,
   "speedType": "fixed",
-  "phase": "1 or 3",
+  "phase": "1",
   "voltage": "240 / 415 V",
   "engine": "Kubota D905",
   "cylinders": 3,
-  "image": "/images/products/sw5200.jpg"
+  "image": "/images/products/sw5200.jpg",
+  "dimensions": "1060 × 600 × 685",
+  "weightKg": 264,
+  "noiseDba": "61",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 2.4,
+  "datasheet": "/brochures/seawasp/sw5200.pdf"
  },
  {
   "id": "sw6400",
@@ -57,7 +75,13 @@
   "voltage": "240 / 415 V",
   "engine": "Kubota D905",
   "cylinders": 3,
-  "image": "/images/products/sw6400.jpg"
+  "image": "/images/products/sw6400.jpg",
+  "dimensions": "1060 × 600 × 685",
+  "weightKg": 264,
+  "noiseDba": "61",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 2.4,
+  "datasheet": "/brochures/seawasp/sw6400.pdf"
  },
  {
   "id": "sw7200",
@@ -72,7 +96,13 @@
   "voltage": "240 / 415 V",
   "engine": "Kubota D1105",
   "cylinders": 3,
-  "featured": true
+  "featured": true,
+  "dimensions": "1060 × 600 × 685",
+  "weightKg": 264,
+  "noiseDba": "61",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 2.4,
+  "datasheet": "/brochures/seawasp/sw7200.pdf"
  },
  {
   "id": "sw8800",
@@ -101,7 +131,11 @@
   "voltage": "240 / 415 V",
   "engine": "Kubota V1505",
   "cylinders": 4,
-  "image": "/images/products/sw9600.jpg"
+  "image": "/images/products/sw9600.jpg",
+  "dimensions": "1140 × 640 × 715",
+  "weightKg": 398,
+  "fuelLph": 2.54,
+  "datasheet": "/brochures/seawasp/sw9600.pdf"
  },
  {
   "id": "sw10000",
@@ -115,7 +149,13 @@
   "phase": "1 or 3",
   "voltage": "240 / 415 V",
   "engine": "Kubota D1703",
-  "cylinders": 3
+  "cylinders": 3,
+  "dimensions": "1100 × 670 × 720",
+  "weightKg": 398,
+  "noiseDba": "63",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 3.5,
+  "datasheet": "/brochures/seawasp/sw10000.pdf"
  },
  {
   "id": "sw13600",
@@ -130,7 +170,13 @@
   "voltage": "240 / 415 V",
   "engine": "Kubota V2203",
   "cylinders": 4,
-  "featured": true
+  "featured": true,
+  "dimensions": "1235 × 670 × 720",
+  "weightKg": 434,
+  "noiseDba": "65",
+  "noiseNote": "silenced, at 5 m",
+  "fuelLph": 5.0,
+  "datasheet": "/brochures/seawasp/sw13600.pdf"
  },
  {
   "id": "sw16000",
@@ -143,9 +189,12 @@
   "speedType": "fixed",
   "phase": "1 or 3",
   "voltage": "240 / 415 V",
-  "engine": "Mitsubishi S4Q",
+  "engine": "Mitsubishi S4Q2",
   "cylinders": 4,
-  "image": "/images/products/sw16000.jpg"
+  "image": "/images/products/sw16000.jpg",
+  "dimensions": "1450 × 630 × 780",
+  "fuelLph": 6.6,
+  "datasheet": "/brochures/seawasp/sw16000.pdf"
  },
  {
   "id": "sw20000",
@@ -173,7 +222,9 @@
   "phase": "1 or 3",
   "voltage": "240 / 415 V",
   "engine": "Mitsubishi S4S",
-  "cylinders": 4
+  "cylinders": 4,
+  "dimensions": "1490 × 700 × 825",
+  "datasheet": "/brochures/seawasp/sw24000.pdf"
  },
  {
   "id": "sw36000",
@@ -187,7 +238,12 @@
   "phase": "1 or 3",
   "voltage": "240 / 415 V",
   "engine": "Mitsubishi S4K",
-  "cylinders": 4
+  "cylinders": 4,
+  "dimensions": "1700 × 750 × 950",
+  "weightKg": 690,
+  "fuelLph": 10.5,
+  "sizeNote": "open set",
+  "datasheet": "/brochures/seawasp/sw36000.pdf"
  },
  {
   "id": "paguro-3-sy",
