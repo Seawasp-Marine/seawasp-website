@@ -1655,7 +1655,8 @@
   "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
   "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu30is.html",
   "ratedW": 2800,
-  "image": "/images/products/honda-power-eu30is.jpg"
+  "image": "/images/products/honda-power-eu30is.jpg",
+  "weightKg": 59
  },
  {
   "id": "honda-power-eu32i",
