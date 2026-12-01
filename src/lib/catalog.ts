@@ -55,6 +55,7 @@ export type Brand = {
   maxW?: number;
   ratedW?: number;
   features?: string[];
+  warranty?: string;
 };
 
 export const products = productsData as Product[];

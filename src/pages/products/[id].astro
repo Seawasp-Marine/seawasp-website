@@ -44,7 +44,7 @@ const rows: [string, string | undefined][] = p.category === 'generator' ? [
   ['Weight', p.weightKg ? `${p.weightKg} kg` : undefined],
   ['Features', p.features?.join(' · ')],
   ['Price', 'Ask for a quote'],
-  ['Warranty', '4 years private use, 1 year commercial'],
+  ['Warranty', p.warranty ?? '4 years private use, 1 year commercial'],
 ] : [['Type', categoryLabel[p.category]]];
 const shown = rows.filter((r): r is [string, string] => !!r[1]);
 const related = products

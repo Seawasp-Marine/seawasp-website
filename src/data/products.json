@@ -1647,6 +1647,7 @@
   "category": "portable-generator",
   "maxW": 3000,
   "features": [
+   "Commercial quality",
    "Inverter technology",
    "Electric key start",
    "13 L fuel tank, up to 20 hours running",
@@ -1656,7 +1657,8 @@
   "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu30is.html",
   "ratedW": 2800,
   "image": "/images/products/honda-power-eu30is.jpg",
-  "weightKg": 59
+  "weightKg": 59,
+  "warranty": "4 years"
  },
  {
   "id": "honda-power-eu32i",
