@@ -33,7 +33,6 @@ export type Product = {
   injection?: string;
   ratings?: { duty: string; kw: number; rpm: number }[];
   versions?: string;
-  rrpFromAud?: number;
   weightText?: string;
   image?: string;
   featured?: boolean;
