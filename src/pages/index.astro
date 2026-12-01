@@ -7,6 +7,10 @@ import testimonials from '../data/testimonials.json';
 const featured = products.filter((p) => p.featured).slice(0, 4);
 import { hasPhoto } from '../lib/catalog';
 const workshop = hasPhoto('/images/site/workshop.jpg');
+const groups = [
+  { title: 'Propulsion', text: 'Marine diesel engines and outboards.', ids: ['fpt', 'nanni', 'honda-marine'] },
+  { title: 'Power generation', text: 'Marine and portable generators.', ids: ['seawasp', 'paguro', 'honda-power'] },
+];
 ---
 <Base title="Home" description="Seawasp Australia builds Seawasp marine generators and distributes Paguro, FPT, Nanni and Honda Marine from Rivergate Marina in Brisbane. Sales, service and parts.">
   <section class="hero"><div class="in">
@@ -27,8 +31,13 @@ const workshop = hasPhoto('/images/site/workshop.jpg');
 
   <section class="band"><div class="in">
     <div class="head"><div><div class="eyebrow">Our brands</div><h2>One stop for marine power</h2></div><a class="btn line" href="/products/">Browse all products</a></div>
-    <div class="brands">
-      {brands.map((b) => <a class="brand" href={`/brands/${b.id}/`}><b>{b.name}</b><span>{b.tagline}</span></a>)}
+    <div class="groups">
+      {groups.map((g) => <div class="group">
+        <h3>{g.title}</h3><p class="muted">{g.text}</p>
+        <div class="brands">
+          {g.ids.map((id) => brands.find((b) => b.id === id)).filter(Boolean).map((b) => <a class="brand" href={`/brands/${b!.id}/`}><b>{b!.name}</b><span>{b!.tagline}</span></a>)}
+        </div>
+      </div>)}
     </div>
   </div></section>
 

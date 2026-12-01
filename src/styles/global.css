@@ -184,3 +184,11 @@ tr:last-child th, tr:last-child td { border-bottom: none; }
 .pp .photo { border-radius: 6px; border: 1px solid var(--line, #dde3ea); }
 .person .headshot { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
 .prose img.wide { width: 100%; border-radius: 6px; margin-top: 16px; }
+
+/* Home page brand groups */
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.group h3 { font-size: 22px; }
+.group .muted { margin: 4px 0 14px; }
+.group .brands { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .group .brands { grid-template-columns: 1fr 1fr; } }
