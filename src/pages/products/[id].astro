@@ -35,7 +35,7 @@ const rows: [string, string | undefined][] = p.category === 'generator' ? [
   ['Engine', p.engine],
   ['Dry weight', p.weightText],
   ['Versions', p.versions],
-  ['Honda RRP', p.rrpFromAud ? `From $${p.rrpFromAud.toLocaleString('en-AU')} inc GST*` : undefined],
+  ['Price', 'Ask for a quote'],
   ['Warranty', '7 years domestic, 3 years commercial (when serviced to Honda schedule)'],
 ] : [['Type', categoryLabel[p.category]]];
 const shown = rows.filter((r): r is [string, string] => !!r[1]);
@@ -71,7 +71,6 @@ const photo = photoFor(p);
           <tbody>{p.ratings.map((r) => <tr><td>{r.duty} · {dutyNote[r.duty] ?? ''}</td><td>{r.kw}</td><td>{Math.round(r.kw * 1.341)}</td><td>{r.rpm}</td></tr>)}</tbody>
         </table></div>
       </>}
-      {p.rrpFromAud && <p class="note" style="margin-top:10px">*Honda's recommended retail price, including propeller and pre-delivery. Rigging and accessories extra. Ask us for a fitted price.</p>}
     </div>
     <div>
       {key.length > 0 && <div class="keyspecs" style="margin-top:0">{key.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}</div>}

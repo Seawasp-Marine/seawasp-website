@@ -47,4 +47,4 @@ npm run build    # static site in dist/
 
 - Paguro: Volpi Tecno Energia (volpitecno.com). Data sheet links go to VTE's PDFs.
 - FPT: fptindustrial.com commercial marine range. Brochure is FPT's 2026 commercial PDF.
-- Honda Marine: marine.honda.com.au. RRPs are Honda's "from" prices and should be checked before going live.
+- Honda Marine: marine.honda.com.au. Prices are not shown on the site (it says "Ask for a quote"); Honda's RRPs are kept in `rrpFromAud` for reference only.
