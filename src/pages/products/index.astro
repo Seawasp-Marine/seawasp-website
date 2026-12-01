@@ -4,7 +4,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { brands, products, categoryLabel } from '../../lib/catalog';
 const cats = [...new Set(products.map((p) => p.category))];
 ---
-<Base title="Products" current="products" description="Browse Seawasp and Paguro marine generators, FPT, Daewoo Doosan and Nanni marine engines, Honda outboards and Honda portable generators.">
+<Base title="Products" current="products" description="Browse Seawasp and Paguro marine generators, FPT and Nanni marine engines, Honda outboards and Honda portable generators.">
   <section class="pagehead"><div class="in">
     <div class="eyebrow">Products</div><h1>Our full range</h1>
     <p>{products.length} generators, engines and outboards from {brands.length} brands. Search by name or filter by brand, type and power.</p>

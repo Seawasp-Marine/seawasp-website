@@ -28,42 +28,6 @@
   "dest": "public/images/products/sw16000.jpg"
  },
  {
-  "upload": "2017/09/L086TI-large.jpg",
-  "dest": "public/images/products/doosan-l086ti-h-m-l.jpg"
- },
- {
-  "upload": "2017/09/L126TI-large.jpg",
-  "dest": "public/images/products/doosan-l126ti-h-m.jpg"
- },
- {
-  "upload": "2017/09/L136-large.jpg",
-  "dest": "public/images/products/doosan-l136-h.jpg"
- },
- {
-  "upload": "2017/09/L136T-large.jpg",
-  "dest": "public/images/products/doosan-l136t-h-l.jpg"
- },
- {
-  "upload": "2017/09/L136TI-large.jpg",
-  "dest": "public/images/products/doosan-l136ti-h.jpg"
- },
- {
-  "upload": "2017/09/MD196TI-large.jpg",
-  "dest": "public/images/products/doosan-md196ti-h.jpg"
- },
- {
-  "upload": "2017/09/V158TI-large.jpg",
-  "dest": "public/images/products/doosan-v158ti-h-m-l.jpg"
- },
- {
-  "upload": "2017/09/V180TI-large.jpg",
-  "dest": "public/images/products/doosan-v180ti-h-m-l.jpg"
- },
- {
-  "upload": "2017/09/V222TI-large.jpg",
-  "dest": "public/images/products/doosan-v222ti.jpg"
- },
- {
   "upload": "2017/09/Nanni-2.10-large.jpg",
   "dest": "public/images/products/nanni-n2-10.jpg"
  },
@@ -234,10 +198,6 @@
  {
   "upload": "2021/06/bf135.jpg",
   "dest": "public/images/brands/honda-marine.jpg"
- },
- {
-  "upload": "2021/06/V222TI-large-1.jpg",
-  "dest": "public/images/brands/doosan.jpg"
  },
  {
   "upload": "2021/06/IMG_4390-sized-min.jpg",

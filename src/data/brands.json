@@ -52,16 +52,6 @@
   "image": "/images/brands/fpt.jpg"
  },
  {
-  "id": "doosan",
-  "name": "Daewoo Doosan",
-  "tagline": "Marine engines from 160 to 1200 hp",
-  "category": "Engines",
-  "order": 4,
-  "intro": "Korean engineering that combines value, efficiency and reliability. We are the Queensland distributor for Doosan marine propulsion and auxiliary engines.",
-  "points": [],
-  "image": "/images/brands/doosan.jpg"
- },
- {
   "id": "nanni",
   "name": "Nanni",
   "tagline": "Diesels and saildrives",
