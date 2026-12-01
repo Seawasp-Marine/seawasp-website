@@ -1620,7 +1620,8 @@
   ],
   "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
   "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu10.html",
-  "image": "/images/products/honda-power-eu10i.jpg"
+  "image": "/images/products/honda-power-eu10i.jpg",
+  "weightKg": 13
  },
  {
   "id": "honda-power-eu22i",
