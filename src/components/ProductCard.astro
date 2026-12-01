@@ -8,6 +8,7 @@ const stats: [string, string][] =
   p.category === 'generator' ? [[String(p.kw), 'kW'], [p.noiseDba ?? 'TBC', 'dB(A)'], [p.speedType === 'variable' ? 'Var.' : String(p.rpm), 'RPM']]
   : p.category === 'engine' && p.kw ? [[String(p.kw), 'kW max'], [String(p.hp), 'hp'], [p.displacementL ? `${p.displacementL} L` : '', 'displacement']]
   : p.category === 'outboard' && p.hp ? [[String(p.hp), 'hp'], ['4-stroke', 'engine'], ['7 yr', 'warranty']]
+  : p.category === 'portable-generator' && p.maxW ? [[p.maxW.toLocaleString('en-AU'), 'W max'], ['Inverter', 'type'], ['4 yr', 'warranty']]
   : [];
 ---
 <article class="card" data-brand={p.brand} data-category={p.category} data-kw={p.kw ?? ''} data-name={displayName(p).toLowerCase()}>

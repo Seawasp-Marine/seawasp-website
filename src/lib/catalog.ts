@@ -52,6 +52,9 @@ export type Brand = {
   noiseNote?: string;
   sizeNote?: string;
   fuelLph?: number;
+  maxW?: number;
+  ratedW?: number;
+  features?: string[];
 };
 
 export const products = productsData as Product[];
@@ -84,6 +87,7 @@ export function summary(p: Product): string {
   }
   if (p.category === 'engine' && p.kw) return `Up to ${p.kw} kW (${p.hp} hp)${p.family ? ' · ' + p.family : ''}`;
   if (p.category === 'outboard' && p.hp) return `${p.hp} hp four-stroke outboard`;
+  if (p.category === 'portable-generator' && p.maxW) return `${p.maxW.toLocaleString('en-AU')} W inverter generator`;
   return categoryLabel[p.category];
 }
 

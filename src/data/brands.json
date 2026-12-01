@@ -79,10 +79,15 @@
  {
   "id": "honda-power",
   "name": "Honda Power Equipment",
-  "tagline": "Portable generators",
+  "tagline": "Inverter generators, 1–7 kW",
   "category": "Portable generators",
   "order": 7,
-  "intro": "Quiet, dependable Honda portable generators for the boat, the work site and home backup, with genuine Honda service and parts.",
-  "points": []
+  "intro": "Quiet, dependable Honda inverter generators for the boat, the work site and home backup. We stock Honda Australia's current range with genuine Honda service and parts.",
+  "points": [
+   "4-year private-use warranty, 1 year commercial",
+   "Inverter power that is safe for electronics",
+   "Serviced in our Rivergate workshop"
+  ],
+  "brochure": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142"
  }
 ]

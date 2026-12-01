@@ -746,90 +746,6 @@
   "image": "/images/products/nanni-n4-115.jpg"
  },
  {
-  "id": "honda-power-eu10i",
-  "brand": "honda-power",
-  "name": "EU10i",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu10i.jpg"
- },
- {
-  "id": "honda-power-eu20i",
-  "brand": "honda-power",
-  "name": "EU20i",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu20i.jpg"
- },
- {
-  "id": "honda-power-eu22is",
-  "brand": "honda-power",
-  "name": "EU22is",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu22is.jpg"
- },
- {
-  "id": "honda-power-eu30is",
-  "brand": "honda-power",
-  "name": "EU30is",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu30is.jpg"
- },
- {
-  "id": "honda-power-eu30iu-handy",
-  "brand": "honda-power",
-  "name": "EU30iu Handy",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu30iu-handy.jpg"
- },
- {
-  "id": "honda-power-eu70is",
-  "brand": "honda-power",
-  "name": "EU70is",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eu70is.jpg"
- },
- {
-  "id": "honda-power-em30",
-  "brand": "honda-power",
-  "name": "EM30",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-em30.jpg"
- },
- {
-  "id": "honda-power-em10000",
-  "brand": "honda-power",
-  "name": "EM10000",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-em10000.jpg"
- },
- {
-  "id": "honda-power-eg3600cx",
-  "brand": "honda-power",
-  "name": "EG3600CX",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eg3600cx.jpg"
- },
- {
-  "id": "honda-power-eg4500cx",
-  "brand": "honda-power",
-  "name": "EG4500CX",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eg4500cx.jpg"
- },
- {
-  "id": "honda-power-eg5500cx",
-  "brand": "honda-power",
-  "name": "EG5500CX",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-eg5500cx.jpg"
- },
- {
-  "id": "honda-power-ep2200cx",
-  "brand": "honda-power",
-  "name": "EP2200CX",
-  "category": "portable-generator",
-  "image": "/images/products/honda-power-ep2200cx.jpg"
- },
- {
   "id": "fpt-s30-230-e",
   "brand": "fpt",
   "name": "S30 230 E",
@@ -1691,5 +1607,82 @@
   "sourcePage": "https://marine.honda.com.au/models/outboards/portable/bf2.html",
   "featured": false,
   "image": "/images/products/honda-bf2-3.jpg"
+ },
+ {
+  "id": "honda-power-eu10i",
+  "brand": "honda-power",
+  "name": "EU10i",
+  "category": "portable-generator",
+  "maxW": 1000,
+  "features": [
+   "Inverter technology",
+   "Eco Throttle for better fuel economy"
+  ],
+  "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
+  "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu10.html",
+  "image": "/images/products/honda-power-eu10i.jpg"
+ },
+ {
+  "id": "honda-power-eu22i",
+  "brand": "honda-power",
+  "name": "EU22i",
+  "category": "portable-generator",
+  "maxW": 2200,
+  "features": [
+   "Inverter technology",
+   "Eco Throttle for better fuel economy",
+   "Fuel tap so it can run dry for storage"
+  ],
+  "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
+  "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu22-1.html",
+  "weightKg": 21,
+  "featured": true,
+  "image": "/images/products/honda-power-eu22is.jpg"
+ },
+ {
+  "id": "honda-power-eu30is",
+  "brand": "honda-power",
+  "name": "EU30iS",
+  "category": "portable-generator",
+  "maxW": 3000,
+  "features": [
+   "Inverter technology",
+   "Electric key start",
+   "13 L fuel tank, up to 20 hours running",
+   "Fuel gauge"
+  ],
+  "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
+  "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu30is.html",
+  "ratedW": 2800,
+  "image": "/images/products/honda-power-eu30is.jpg"
+ },
+ {
+  "id": "honda-power-eu32i",
+  "brand": "honda-power",
+  "name": "EU32i",
+  "category": "portable-generator",
+  "maxW": 3200,
+  "features": [
+   "Inverter technology",
+   "Manual start",
+   "Bluetooth app"
+  ],
+  "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
+  "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu32.html"
+ },
+ {
+  "id": "honda-power-eu70is",
+  "brand": "honda-power",
+  "name": "EU70iS",
+  "category": "portable-generator",
+  "maxW": 7000,
+  "features": [
+   "Inverter technology",
+   "Push-button electric start",
+   "Fuel injection, up to 18 hours running"
+  ],
+  "datasheet": "https://delivery.contenthub.honda.com.au/api/public/content/cedacfea9491485e86aa9ec447fcd3e6?v=a83cd142",
+  "sourcePage": "https://powerequipment.honda.com.au/models/generators/eu70.html",
+  "image": "/images/products/honda-power-eu70is.jpg"
  }
 ]
