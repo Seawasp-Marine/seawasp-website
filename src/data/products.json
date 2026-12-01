@@ -1676,6 +1676,16 @@
   "weightKg": 26.5
  },
  {
+  "id": "honda-power-eu50is",
+  "brand": "honda-power",
+  "name": "EU50iS",
+  "category": "portable-generator",
+  "maxW": 5500,
+  "features": [
+   "Inverter technology"
+  ]
+ },
+ {
   "id": "honda-power-eu70is",
   "brand": "honda-power",
   "name": "EU70iS",
