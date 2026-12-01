@@ -184,7 +184,7 @@
   "speedType": "fixed",
   "phase": "1 or 3",
   "voltage": "240 V single phase or 415 V three phase",
-  "engine": "Mitsubishi S4Q2",
+  "engine": "Mitsubishi S4S",
   "cylinders": 4,
   "image": "/images/products/sw16000.jpg",
   "dimensions": "1450 × 630 × 780",
